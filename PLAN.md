@@ -16,7 +16,7 @@ To be defined.
 | 2 | Make per-phase commit instructions harder to skip | done | claude | Added >>> COMMIT blocks and CRITICAL preamble |
 | 3 | Write a proper README | done | claude | Usage instructions, phase table, feature overview |
 | 4 | Add PLAN.md update gates to bootstrap phases | done | claude | Moved PLAN.md to Phase 2, added >>> UPDATE gates, strengthened CLAUDE.md template |
-| 5 | Fix chained git command permissions | done | claude | Added `git * && git commit *` pattern to settings template |
+| 5 | Fix chained git command permissions | done | claude | Chained patterns don't work reliably — reverted, use separate calls instead |
 
 ## Decisions
 
@@ -45,4 +45,4 @@ _Updated at the end of each session or major phase._
 | 2026-02-07 | Made commit instructions more prominent in bootstrap template. |
 | 2026-02-07 | Wrote README with usage instructions and feature overview. |
 | 2026-02-07 | Added PLAN.md update gates to bootstrap. Moved PLAN.md creation to Phase 2. Strengthened PLAN.md language in CLAUDE.md template. |
-| 2026-02-07 | Fixed chained git command permissions — `git add && git commit` wasn't matching any allow pattern. |
+| 2026-02-07 | Fixed chained git command permissions — glob patterns can't reliably match chained commands. Reverted pattern, will use separate git add/commit calls instead. |
