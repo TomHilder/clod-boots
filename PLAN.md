@@ -18,6 +18,7 @@ To be defined.
 | 4 | Add PLAN.md update gates to bootstrap phases | done | claude | Moved PLAN.md to Phase 2, added >>> UPDATE gates, strengthened CLAUDE.md template |
 | 5 | Fix chained git command permissions | done | claude | Chained patterns don't work reliably — reverted, use separate calls instead |
 | 6 | Add "no chained git" instruction to CLAUDE.md template | done | claude | Added to Git section of CLAUDE.md template in Phase 4 |
+| 7 | Add note about settings not hot-reloading | done | claude | Added warning to Phase 5 telling Claude to inform the user |
 
 ## Decisions
 
@@ -48,3 +49,4 @@ _Updated at the end of each session or major phase._
 | 2026-02-07 | Added PLAN.md update gates to bootstrap. Moved PLAN.md creation to Phase 2. Strengthened PLAN.md language in CLAUDE.md template. |
 | 2026-02-07 | Fixed chained git command permissions — glob patterns can't reliably match chained commands. Reverted pattern, will use separate git add/commit calls instead. |
 | 2026-02-07 | Added "no chained git" instruction to CLAUDE.md template so all bootstrapped projects get the fix. |
+| 2026-02-07 | Added note to Phase 5 that settings don't hot-reload — user will be prompted for remaining bootstrap phases. |

@@ -150,6 +150,8 @@ When you hit an error during a task:
 
 Create `.claude/settings.json` with default permissions so the user doesn't have to approve every action. Adapt the allowed commands to match the package manager and tools chosen in Phase 1.
 
+**Note:** Claude Code loads settings at session startup and does not hot-reload `.claude/settings.json`. Since this file is being created mid-session, the permissions will NOT take effect until the next conversation. Tell the user this — they will need to approve tool calls for the remaining phases of this bootstrap, but everything will work automatically from the next session onwards.
+
 The general pattern:
 
 ```json
