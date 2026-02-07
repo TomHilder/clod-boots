@@ -56,6 +56,7 @@ Based on the answers from Phase 1:
 4. Create a `.gitignore` appropriate for the project type.
 5. Create a skeleton `PLAN.md` (use the template from Phase 6). This must exist now so all subsequent phases can update it.
 6. Create `.claude/bootstrap-state.json` (create the `.claude/` directory if it doesn't exist):
+
    ```json
    {
      "bootstrapped_with": "clod-boots",
@@ -65,6 +66,7 @@ Based on the answers from Phase 1:
      "status": "in-progress"
    }
    ```
+
 7. >>> UPDATE PLAN.md: add task "Initial project setup", mark done.
 8. >>> COMMIT now. Message: "Initial project setup". Do not proceed to Phase 3 until this commit succeeds.
 

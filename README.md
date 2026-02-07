@@ -15,9 +15,11 @@ Point Claude at the template file in any directory and it will interactively set
 
 1. Open Claude Code in your project directory (empty or existing).
 2. Run:
+
    ```
    Follow the instructions in /path/to/project-bootstrap.md
    ```
+
 3. Answer the interactive questions (project name, package manager, git author, dependencies).
 4. Claude runs through 7 phases, committing after each one:
 

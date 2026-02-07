@@ -32,6 +32,7 @@ from Claude Code in a target directory. Claude then runs through 7 phases: detec
 Commit frequently to checkpoint progress — after completing any meaningful step, not just at the end of a task. Use small, incremental commits. If you notice changes are getting large (many files or hundreds of lines), stop and commit what you have before continuing.
 
 Commits must be authored as Tom Hilder, not as Claude:
+
 ```
 git commit --author="Tom Hilder <tom.hilder.dlhp@gmail.com>"
 ```
@@ -45,6 +46,7 @@ Do not include `Co-Authored-By: Claude` in commit messages.
 **CRITICAL — you MUST use PLAN.md for every task.** Before starting any task, read PLAN.md. After completing any task, update PLAN.md (Tasks table, Log, Session State) and commit. This is not optional. A task is not done until PLAN.md reflects it.
 
 `PLAN.md` (top-level) is the single source of truth for planning, tracking, and execution. It contains:
+
 - The overall project plan and milestones
 - Current task breakdown with status (pending / in-progress / done)
 - Assignment of tasks to sub-agents
@@ -72,6 +74,7 @@ Do not include `Co-Authored-By: Claude` in commit messages.
 ### Error handling
 
 When you hit an error during a task:
+
 - If it's a code/logic/type error: fix it yourself and continue.
 - If it's an environment/access/network error or something you can't resolve after one attempt: stop, report it clearly to the user as a blocker, and update PLAN.md. Do not loop on errors you cannot fix.
 
