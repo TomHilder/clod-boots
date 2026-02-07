@@ -164,6 +164,7 @@ The general pattern:
       "Bash(git diff*)",
       "Bash(git add *)",
       "Bash(git commit *)",
+      "Bash(git * && git commit *)",
       "Bash(git checkout *)",
       "Bash(git branch *)",
       "Bash(git -C *)",
