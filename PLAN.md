@@ -12,7 +12,9 @@ To be defined.
 
 | ID | Task | Status | Assigned | Notes |
 |----|------|--------|----------|-------|
-|    |      |        |          |       |
+| 1 | Bootstrap project management infrastructure | done | claude | CLAUDE.md, PLAN.md, .claude/settings.json |
+| 2 | Make per-phase commit instructions harder to skip | done | claude | Added >>> COMMIT blocks and CRITICAL preamble |
+| 3 | Write a proper README | done | claude | Usage instructions, phase table, feature overview |
 
 ## Decisions
 
@@ -21,14 +23,16 @@ Record key decisions here as they are made. Append only — do not delete previo
 | Date | Decision | Options Considered | Choice | Reasoning |
 |------|----------|--------------------|--------|-----------|
 | 2026-02-07 | Project bootstrapped | — | — | — |
+| 2026-02-07 | No package manager | none, uv | none | This is a template/docs repo with no source code |
+| 2026-02-07 | git push requires confirmation | allow freely, require confirmation | require confirmation | Safer default |
 
 ## Session State
 
 _Updated at the end of each session or major phase._
 
 **Last updated**: 2026-02-07
-**Status**: Project just bootstrapped.
-**Next steps**: Define project plan with user.
+**Status**: Bootstrap complete. README written. All tasks done.
+**Next steps**: User to define further goals or refine the bootstrap template.
 **Resume instructions**: Read this file top-to-bottom to pick up context.
 
 ## Log
@@ -36,3 +40,5 @@ _Updated at the end of each session or major phase._
 | Date | Event |
 |------|-------|
 | 2026-02-07 | Project bootstrapped. |
+| 2026-02-07 | Made commit instructions more prominent in bootstrap template. |
+| 2026-02-07 | Wrote README with usage instructions and feature overview. |
