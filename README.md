@@ -7,6 +7,7 @@ Point Claude at the template file in any directory and it will interactively set
 - **CLAUDE.md** — coding conventions, git authoring, package manager instructions, and a full project management workflow built around a central PLAN.md
 - **PLAN.md** — planning, task tracking, decisions log, and session state for resuming across conversations
 - **.claude/settings.json** — pre-approved permissions so you aren't prompted for every file read and git commit
+- **.claude/bootstrap-state.json** — tracks which phases completed, enabling resume if interrupted
 - **Package manager** — initialised and configured (uv, npm, cargo, etc.)
 - **Git repo** — initialised with .gitignore, optional submodules/clones
 
@@ -22,16 +23,16 @@ Point Claude at the template file in any directory and it will interactively set
 
    | Phase | What happens |
    |-------|-------------|
-   | 0 | Detects existing state (git, package manager, CLAUDE.md, etc.) |
+   | 0 | Detects existing state; resumes from last checkpoint if interrupted |
    | 1 | Gathers project info interactively |
-   | 2 | Initialises package manager, git, .gitignore |
+   | 2 | Initialises package manager, git, .gitignore, PLAN.md, bootstrap state |
    | 3 | Explores and documents key dependencies (if any) |
    | 4 | Creates CLAUDE.md |
    | 5 | Creates .claude/settings.json |
-   | 6 | Creates PLAN.md |
-   | 7 | Confirms and summarises |
+   | 6 | Finalises PLAN.md (verifies all phases were logged) |
+   | 7 | Marks bootstrap complete and summarises |
 
-The bootstrap is idempotent — safe to re-run on an existing project. It will detect what already exists and ask whether to update or replace.
+The bootstrap is **resumable** — if a session is interrupted, re-running the bootstrap will detect `.claude/bootstrap-state.json`, skip completed phases, and pick up where it left off. It's also safe to re-run on a fully bootstrapped project; it will ask whether to update or leave things as-is.
 
 ## What you get
 
