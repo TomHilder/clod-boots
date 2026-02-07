@@ -15,6 +15,7 @@ To be defined.
 | 1 | Bootstrap project management infrastructure | done | claude | CLAUDE.md, PLAN.md, .claude/settings.json |
 | 2 | Make per-phase commit instructions harder to skip | done | claude | Added >>> COMMIT blocks and CRITICAL preamble |
 | 3 | Write a proper README | done | claude | Usage instructions, phase table, feature overview |
+| 4 | Add PLAN.md update gates to bootstrap phases | done | claude | Moved PLAN.md to Phase 2, added >>> UPDATE gates, strengthened CLAUDE.md template |
 
 ## Decisions
 
@@ -31,7 +32,7 @@ Record key decisions here as they are made. Append only — do not delete previo
 _Updated at the end of each session or major phase._
 
 **Last updated**: 2026-02-07
-**Status**: Bootstrap complete. README written. All tasks done.
+**Status**: All tasks complete. Bootstrap template refined with commit gates and PLAN.md sync gates.
 **Next steps**: User to define further goals or refine the bootstrap template.
 **Resume instructions**: Read this file top-to-bottom to pick up context.
 
@@ -42,3 +43,4 @@ _Updated at the end of each session or major phase._
 | 2026-02-07 | Project bootstrapped. |
 | 2026-02-07 | Made commit instructions more prominent in bootstrap template. |
 | 2026-02-07 | Wrote README with usage instructions and feature overview. |
+| 2026-02-07 | Added PLAN.md update gates to bootstrap. Moved PLAN.md creation to Phase 2. Strengthened PLAN.md language in CLAUDE.md template. |

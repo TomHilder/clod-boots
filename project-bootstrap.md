@@ -14,6 +14,8 @@ You are bootstrapping a new project. Follow these phases in order. Do not skip p
 
 **CRITICAL — commit after every phase.** Each phase that produces file changes ends with a `>>> COMMIT` block. You MUST run the commit command before moving to the next phase. Do not batch phases together. Do not "come back and commit later." The commit is part of the phase — the phase is not complete until the commit succeeds.
 
+**CRITICAL — keep PLAN.md in sync.** Once PLAN.md exists (created in Phase 2), you MUST update it at every phase checkpoint. Each `>>> COMMIT` block also says `>>> UPDATE PLAN.md` — add what you did to the Tasks table and Log. This applies during the bootstrap AND during all subsequent work in the project. PLAN.md is the single source of truth. If you did something but PLAN.md doesn't reflect it, you aren't done.
+
 ### Phase 0: Detect existing state
 
 Before asking any questions, check what already exists in the current directory:
@@ -46,7 +48,8 @@ Based on the answers from Phase 1:
 2. Install requested packages.
 3. Initialise git if requested. Set up submodules/clones if requested.
 4. Create a `.gitignore` appropriate for the project type.
-5. >>> COMMIT now. Message: "Initial project setup". Do not proceed to Phase 3 until this commit succeeds.
+5. Create a skeleton `PLAN.md` (use the template from Phase 6). This must exist now so all subsequent phases can update it.
+6. >>> COMMIT now. Message: "Initial project setup". Do not proceed to Phase 3 until this commit succeeds.
 
 ### Phase 3: Explore and document key dependencies
 
@@ -54,7 +57,8 @@ If the user identified key dependencies or example codebases in Phase 1:
 
 1. Use a sub-agent (Task tool, `subagent_type=Explore`) to thoroughly explore each one.
 2. Write a report for each as a markdown file at the project root (e.g. `<dependency-name>-report.md`).
-3. >>> COMMIT now. Message: "Add dependency/example reports". Do not proceed to Phase 4 until this commit succeeds.
+3. >>> UPDATE PLAN.md: add a task entry for each report, mark done.
+4. >>> COMMIT now. Message: "Add dependency/example reports". Do not proceed to Phase 4 until this commit succeeds.
 
 ### Phase 4: Create CLAUDE.md
 
@@ -93,6 +97,8 @@ Do not include `Co-Authored-By: Claude` in commit messages.
 
 ### PLAN.md is the master document
 
+**CRITICAL — you MUST use PLAN.md for every task.** Before starting any task, read PLAN.md. After completing any task, update PLAN.md (Tasks table, Log, Session State) and commit. This is not optional. A task is not done until PLAN.md reflects it.
+
 `PLAN.md` (top-level) is the single source of truth for planning, tracking, and execution. It contains:
 - The overall project plan and milestones
 - Current task breakdown with status (pending / in-progress / done)
@@ -100,8 +106,6 @@ Do not include `Co-Authored-By: Claude` in commit messages.
 - A decisions log recording key choices and their reasoning
 - A session state section with resume instructions and next steps
 - Notes on blockers encountered
-
-**Every action must stay in sync with PLAN.md.** Before starting work, read it. After completing work, update it.
 
 ### Workflow
 
@@ -137,6 +141,7 @@ When you hit an error during a task:
 <Links to any reports generated in Phase 3, with short descriptions.>
 ```
 
+>>> UPDATE PLAN.md: add task "Create CLAUDE.md", mark done.
 >>> COMMIT now. Message: "Add CLAUDE.md". Do not proceed to Phase 5 until this commit succeeds.
 
 ### Phase 5: Set up permissions
@@ -186,11 +191,22 @@ Ask the user if they want to allow `WebFetch` for any specific domains (e.g. `gi
 
 Ask the user if `Bash(git push *)` should be allowed or require confirmation (default: require confirmation via `ask`).
 
+>>> UPDATE PLAN.md: add task "Set up permissions", mark done. Log any permission decisions.
 >>> COMMIT now. Message: "Add .claude/settings.json". Do not proceed to Phase 6 until this commit succeeds.
 
-### Phase 6: Create PLAN.md
+### Phase 6: Finalise PLAN.md
 
-Create a `PLAN.md` at the project root. If the user has already described what they want to build, populate it. Otherwise, create a skeleton:
+PLAN.md was created as a skeleton in Phase 2 and should have been updated at each phase checkpoint. Now review it and ensure it is complete:
+
+1. Verify the Goal section matches what was discussed in Phase 1.
+2. Verify all bootstrap tasks (init, reports, CLAUDE.md, permissions) appear in the Tasks table and are marked done.
+3. Verify key decisions (package manager, git author, permission choices) appear in the Decisions table.
+4. Update the Session State section to reflect that the bootstrap is complete.
+5. Verify the Log has an entry for each phase that produced output.
+
+If any of the above are missing, add them now — earlier phases should have done this, but this is the safety net.
+
+The PLAN.md template (used in Phase 2 to create the skeleton) is:
 
 ```markdown
 # PLAN.md
@@ -233,7 +249,7 @@ _Updated at the end of each session or major phase._
 | <today> | Project bootstrapped. |
 ```
 
->>> COMMIT now. Message: "Add PLAN.md". Do not proceed to Phase 7 until this commit succeeds.
+>>> COMMIT now. Message: "Finalise PLAN.md". Do not proceed to Phase 7 until this commit succeeds.
 
 ### Phase 7: Confirm
 

@@ -42,6 +42,8 @@ Do not include `Co-Authored-By: Claude` in commit messages.
 
 ### PLAN.md is the master document
 
+**CRITICAL — you MUST use PLAN.md for every task.** Before starting any task, read PLAN.md. After completing any task, update PLAN.md (Tasks table, Log, Session State) and commit. This is not optional. A task is not done until PLAN.md reflects it.
+
 `PLAN.md` (top-level) is the single source of truth for planning, tracking, and execution. It contains:
 - The overall project plan and milestones
 - Current task breakdown with status (pending / in-progress / done)
@@ -49,8 +51,6 @@ Do not include `Co-Authored-By: Claude` in commit messages.
 - A decisions log recording key choices and their reasoning
 - A session state section with resume instructions and next steps
 - Notes on blockers encountered
-
-**Every action must stay in sync with PLAN.md.** Before starting work, read it. After completing work, update it.
 
 ### Workflow
 
@@ -86,5 +86,5 @@ When you hit an error during a task:
 When modifying `project-bootstrap.md`:
 
 - Preserve the phase numbering (Phase 0–7) and their sequential ordering.
-- The CLAUDE.md template in Phase 4 and PLAN.md template in Phase 6 are embedded as fenced code blocks — edits to these templates must keep the markdown fence structure intact.
+- The CLAUDE.md template in Phase 4 and PLAN.md template in Phase 6 are embedded as fenced code blocks — edits to these templates must keep the markdown fence structure intact. The PLAN.md skeleton is created in Phase 2 using the Phase 6 template.
 - The `.claude/settings.json` template in Phase 5 contains permission patterns — ensure any new patterns follow the existing `Tool(pattern)` format.
