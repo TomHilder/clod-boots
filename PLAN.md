@@ -19,6 +19,7 @@ To be defined.
 | 5 | Fix chained git command permissions | done | claude | Chained patterns don't work reliably — reverted, use separate calls instead |
 | 6 | Add "no chained git" instruction to CLAUDE.md template | done | claude | Added to Git section of CLAUDE.md template in Phase 4 |
 | 7 | Add note about settings not hot-reloading | done | claude | Added warning to Phase 5 telling Claude to inform the user |
+| 8 | Add bootstrap-state.json for resume/detection | done | claude | Created in Phase 2, updated at each checkpoint, checked in Phase 0, marked complete in Phase 7 |
 
 ## Decisions
 
@@ -50,3 +51,4 @@ _Updated at the end of each session or major phase._
 | 2026-02-07 | Fixed chained git command permissions — glob patterns can't reliably match chained commands. Reverted pattern, will use separate git add/commit calls instead. |
 | 2026-02-07 | Added "no chained git" instruction to CLAUDE.md template so all bootstrapped projects get the fix. |
 | 2026-02-07 | Added note to Phase 5 that settings don't hot-reload — user will be prompted for remaining bootstrap phases. |
+| 2026-02-07 | Added .claude/bootstrap-state.json: created in Phase 2, updated at each checkpoint, resume logic in Phase 0, marked complete in Phase 7. |

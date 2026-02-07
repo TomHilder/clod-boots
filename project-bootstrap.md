@@ -20,12 +20,18 @@ You are bootstrapping a new project. Follow these phases in order. Do not skip p
 
 Before asking any questions, check what already exists in the current directory:
 
+- Is there a `.claude/bootstrap-state.json`? If so, read it.
 - Is there already a git repo?
 - Is there a `pyproject.toml`, `package.json`, `Cargo.toml`, or similar?
 - Is there already a `CLAUDE.md` or `PLAN.md`?
 - Are there existing source files?
 
-Report what you found to the user. If a CLAUDE.md or PLAN.md already exists, ask whether to update or replace it. This makes the bootstrap safe to re-run (idempotent).
+**If `.claude/bootstrap-state.json` exists:**
+
+- If `"status": "in-progress"`: the bootstrap was interrupted. Report which phases completed and which phase to resume from. Skip all completed phases and continue from the next incomplete one. The user's answers from Phase 1 should be recoverable from PLAN.md (if it exists) or CLAUDE.md (if it exists).
+- If `"status": "complete"`: the bootstrap already finished. Tell the user. Ask whether they want to re-run (update/replace existing files) or abort. If they want to work on the project normally, tell them CLAUDE.md already has all the conventions and they don't need the bootstrap.
+
+**If no state file exists:** this is a fresh bootstrap. Report what else you found to the user. If a CLAUDE.md or PLAN.md already exists without a state file, ask whether to update or replace it.
 
 ### Phase 1: Gather project information
 
@@ -49,7 +55,18 @@ Based on the answers from Phase 1:
 3. Initialise git if requested. Set up submodules/clones if requested.
 4. Create a `.gitignore` appropriate for the project type.
 5. Create a skeleton `PLAN.md` (use the template from Phase 6). This must exist now so all subsequent phases can update it.
-6. >>> COMMIT now. Message: "Initial project setup". Do not proceed to Phase 3 until this commit succeeds.
+6. Create `.claude/bootstrap-state.json` (create the `.claude/` directory if it doesn't exist):
+   ```json
+   {
+     "bootstrapped_with": "clod-boots",
+     "started": "<today's date>",
+     "last_completed_phase": 2,
+     "completed_phases": [0, 1, 2],
+     "status": "in-progress"
+   }
+   ```
+7. >>> UPDATE PLAN.md: add task "Initial project setup", mark done.
+8. >>> COMMIT now. Message: "Initial project setup". Do not proceed to Phase 3 until this commit succeeds.
 
 ### Phase 3: Explore and document key dependencies
 
@@ -57,8 +74,9 @@ If the user identified key dependencies or example codebases in Phase 1:
 
 1. Use a sub-agent (Task tool, `subagent_type=Explore`) to thoroughly explore each one.
 2. Write a report for each as a markdown file at the project root (e.g. `<dependency-name>-report.md`).
-3. >>> UPDATE PLAN.md: add a task entry for each report, mark done.
-4. >>> COMMIT now. Message: "Add dependency/example reports". Do not proceed to Phase 4 until this commit succeeds.
+3. >>> UPDATE `.claude/bootstrap-state.json`: set `last_completed_phase` to 3, add 3 to `completed_phases`.
+4. >>> UPDATE PLAN.md: add a task entry for each report, mark done.
+5. >>> COMMIT now. Message: "Add dependency/example reports". Do not proceed to Phase 4 until this commit succeeds.
 
 ### Phase 4: Create CLAUDE.md
 
@@ -143,6 +161,7 @@ When you hit an error during a task:
 <Links to any reports generated in Phase 3, with short descriptions.>
 ```
 
+>>> UPDATE `.claude/bootstrap-state.json`: set `last_completed_phase` to 4, add 4 to `completed_phases`.
 >>> UPDATE PLAN.md: add task "Create CLAUDE.md", mark done.
 >>> COMMIT now. Message: "Add CLAUDE.md". Do not proceed to Phase 5 until this commit succeeds.
 
@@ -195,6 +214,7 @@ Ask the user if they want to allow `WebFetch` for any specific domains (e.g. `gi
 
 Ask the user if `Bash(git push *)` should be allowed or require confirmation (default: require confirmation via `ask`).
 
+>>> UPDATE `.claude/bootstrap-state.json`: set `last_completed_phase` to 5, add 5 to `completed_phases`.
 >>> UPDATE PLAN.md: add task "Set up permissions", mark done. Log any permission decisions.
 >>> COMMIT now. Message: "Add .claude/settings.json". Do not proceed to Phase 6 until this commit succeeds.
 
@@ -253,8 +273,13 @@ _Updated at the end of each session or major phase._
 | <today> | Project bootstrapped. |
 ```
 
+>>> UPDATE `.claude/bootstrap-state.json`: set `last_completed_phase` to 6, add 6 to `completed_phases`.
 >>> COMMIT now. Message: "Finalise PLAN.md". Do not proceed to Phase 7 until this commit succeeds.
 
 ### Phase 7: Confirm
 
-Tell the user the bootstrap is complete. Provide a summary of what was created, what was updated (if re-running), and what was left unchanged. Ask if they want to start defining the project plan in PLAN.md now.
+1. Update `.claude/bootstrap-state.json`: set `status` to `"complete"`, set `last_completed_phase` to 7, add 7 to `completed_phases`, add `"completed": "<today's date>"`.
+2. >>> COMMIT now. Message: "Bootstrap complete".
+3. Tell the user the bootstrap is complete. Provide a summary of what was created, what was updated (if re-running), and what was left unchanged.
+4. Remind the user that `.claude/settings.json` permissions won't take effect until the next session (see Phase 5 note).
+5. Ask if they want to start defining the project plan in PLAN.md now.
