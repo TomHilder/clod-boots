@@ -10,7 +10,9 @@ Claude will ask you a series of questions and then scaffold the project with a C
 
 ## Instructions for Claude
 
-You are bootstrapping a new project. Follow these phases in order. Do not skip phases. Commit after each phase.
+You are bootstrapping a new project. Follow these phases in order. Do not skip phases.
+
+**CRITICAL — commit after every phase.** Each phase that produces file changes ends with a `>>> COMMIT` block. You MUST run the commit command before moving to the next phase. Do not batch phases together. Do not "come back and commit later." The commit is part of the phase — the phase is not complete until the commit succeeds.
 
 ### Phase 0: Detect existing state
 
@@ -44,7 +46,7 @@ Based on the answers from Phase 1:
 2. Install requested packages.
 3. Initialise git if requested. Set up submodules/clones if requested.
 4. Create a `.gitignore` appropriate for the project type.
-5. **Commit**: initial project setup.
+5. >>> COMMIT now. Message: "Initial project setup". Do not proceed to Phase 3 until this commit succeeds.
 
 ### Phase 3: Explore and document key dependencies
 
@@ -52,7 +54,7 @@ If the user identified key dependencies or example codebases in Phase 1:
 
 1. Use a sub-agent (Task tool, `subagent_type=Explore`) to thoroughly explore each one.
 2. Write a report for each as a markdown file at the project root (e.g. `<dependency-name>-report.md`).
-3. **Commit**: add reports.
+3. >>> COMMIT now. Message: "Add dependency/example reports". Do not proceed to Phase 4 until this commit succeeds.
 
 ### Phase 4: Create CLAUDE.md
 
@@ -135,7 +137,7 @@ When you hit an error during a task:
 <Links to any reports generated in Phase 3, with short descriptions.>
 ```
 
-**Commit**: add CLAUDE.md.
+>>> COMMIT now. Message: "Add CLAUDE.md". Do not proceed to Phase 5 until this commit succeeds.
 
 ### Phase 5: Set up permissions
 
@@ -184,7 +186,7 @@ Ask the user if they want to allow `WebFetch` for any specific domains (e.g. `gi
 
 Ask the user if `Bash(git push *)` should be allowed or require confirmation (default: require confirmation via `ask`).
 
-**Commit**: add `.claude/settings.json`.
+>>> COMMIT now. Message: "Add .claude/settings.json". Do not proceed to Phase 6 until this commit succeeds.
 
 ### Phase 6: Create PLAN.md
 
@@ -231,7 +233,7 @@ _Updated at the end of each session or major phase._
 | <today> | Project bootstrapped. |
 ```
 
-**Commit**: add PLAN.md.
+>>> COMMIT now. Message: "Add PLAN.md". Do not proceed to Phase 7 until this commit succeeds.
 
 ### Phase 7: Confirm
 
