@@ -1,0 +1,238 @@
+# Claude Code Project Bootstrap
+
+This file contains instructions for Claude Code to interactively set up a new managed project. To use it, open Claude Code in an empty (or near-empty) directory and say:
+
+> Follow the instructions in /path/to/project-bootstrap.md
+
+Claude will ask you a series of questions and then scaffold the project with a CLAUDE.md, PLAN.md, git repo, package manager, and management infrastructure.
+
+---
+
+## Instructions for Claude
+
+You are bootstrapping a new project. Follow these phases in order. Do not skip phases. Commit after each phase.
+
+### Phase 0: Detect existing state
+
+Before asking any questions, check what already exists in the current directory:
+
+- Is there already a git repo?
+- Is there a `pyproject.toml`, `package.json`, `Cargo.toml`, or similar?
+- Is there already a `CLAUDE.md` or `PLAN.md`?
+- Are there existing source files?
+
+Report what you found to the user. If a CLAUDE.md or PLAN.md already exists, ask whether to update or replace it. This makes the bootstrap safe to re-run (idempotent).
+
+### Phase 1: Gather project information
+
+Ask the user the following questions interactively. Use the AskUserQuestion tool. Do not assume answers. Skip questions where Phase 0 already provided the answer (e.g. don't ask about git init if a repo already exists).
+
+1. **Project name** and **short description** (1-2 sentences of what this project is about).
+2. **Package manager**: Which package manager to use? Default is `uv` (Python). Other options: npm, cargo, etc. If uv, ask what Python packages to install.
+3. **Git setup**:
+   - Should a git repo be initialised here? (Default: yes)
+   - Any repositories to clone or add as submodules? If so, get URLs and branch names.
+   - Commit author name and email (for `--author` flag). Commits should be authored as the user, not as Claude. Do not include `Co-Authored-By: Claude` in commit messages.
+4. **Key dependencies or examples**: Are there key dependencies or example codebases that Claude should explore and write a report on? If so, get details.
+5. **Anything else**: Ask if there's anything else specific to this project that should be captured in CLAUDE.md.
+
+### Phase 2: Initialise the project
+
+Based on the answers from Phase 1:
+
+1. Initialise the package manager (e.g. `uv init`, `npm init`).
+2. Install requested packages.
+3. Initialise git if requested. Set up submodules/clones if requested.
+4. Create a `.gitignore` appropriate for the project type.
+5. **Commit**: initial project setup.
+
+### Phase 3: Explore and document key dependencies
+
+If the user identified key dependencies or example codebases in Phase 1:
+
+1. Use a sub-agent (Task tool, `subagent_type=Explore`) to thoroughly explore each one.
+2. Write a report for each as a markdown file at the project root (e.g. `<dependency-name>-report.md`).
+3. **Commit**: add reports.
+
+### Phase 4: Create CLAUDE.md
+
+Write a `CLAUDE.md` at the project root. It must include all of the following sections. Adapt the content to match the answers from Phase 1, but always include every section.
+
+```markdown
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+<Project name> — <short description from Phase 1>. <Any notes about key dependencies, submodules, etc.>
+
+## Code Style
+
+- Always place import statements at the top of files.
+- Before writing a new function or utility, search the existing codebase first. Do not reimplement something that already exists.
+
+## Package Management (<manager name>)
+
+<Instructions for the specific package manager: how to sync/install, add/remove packages, run commands in the environment. Always prefer `<manager> run` over bare commands when applicable.>
+
+## Git
+
+Commit frequently to checkpoint progress — after completing any meaningful step, not just at the end of a task. Use small, incremental commits. If you notice changes are getting large (many files or hundreds of lines), stop and commit what you have before continuing.
+
+Commits must be authored as <user name>, not as Claude:
+\```
+git commit --author="<User Name> <<user@email.com>>"
+\```
+
+Do not include `Co-Authored-By: Claude` in commit messages.
+
+## Project Management
+
+### PLAN.md is the master document
+
+`PLAN.md` (top-level) is the single source of truth for planning, tracking, and execution. It contains:
+- The overall project plan and milestones
+- Current task breakdown with status (pending / in-progress / done)
+- Assignment of tasks to sub-agents
+- A decisions log recording key choices and their reasoning
+- A session state section with resume instructions and next steps
+- Notes on blockers encountered
+
+**Every action must stay in sync with PLAN.md.** Before starting work, read it. After completing work, update it.
+
+### Workflow
+
+1. **Claude (you) is the coordinator.** You manage PLAN.md and delegate work to Task tool sub-agents.
+2. **Sub-agents** are spawned via the Task tool for specific, well-scoped pieces of work. When delegating to a sub-agent, always provide:
+   - The specific file paths it needs to read or modify
+   - The relevant section of PLAN.md (copy it into the prompt — sub-agents can't read your context)
+   - Clear expected outputs (e.g. "write file X that passes test Y")
+3. **After a sub-agent completes**, review its output, commit the work, and update PLAN.md to reflect the new status.
+4. **Parallelise when possible** — launch independent sub-agents concurrently.
+5. **Use sub-agents to protect context** — delegate research, exploration, and large file reads to sub-agents so the main conversation stays lean. Only the summary comes back.
+
+### Keeping things in sync
+
+- Read PLAN.md at the start of every new conversation to pick up where we left off.
+- Update PLAN.md immediately when: a task starts, a task completes, a task is blocked, the plan changes, or a new task is identified.
+- Never let PLAN.md drift from reality. If you did something, it must be reflected there.
+
+### Error handling
+
+When you hit an error during a task:
+- If it's a code/logic/type error: fix it yourself and continue.
+- If it's an environment/access/network error or something you can't resolve after one attempt: stop, report it clearly to the user as a blocker, and update PLAN.md. Do not loop on errors you cannot fix.
+
+### Context management
+
+- **Compaction**: When the conversation is compacted (automatic or via `/compact`), always preserve: the current state of PLAN.md, the list of files modified in this session, and any pending tasks or blockers.
+- **Compact between phases**: After completing a major milestone or phase of work, run `/compact` to keep the conversation lean before starting the next phase.
+- **End of session**: Before the conversation ends, update the "Session State" section of PLAN.md with what was accomplished, what's in progress, and what to do next.
+
+## Reference
+
+<Links to any reports generated in Phase 3, with short descriptions.>
+```
+
+**Commit**: add CLAUDE.md.
+
+### Phase 5: Set up permissions
+
+Create `.claude/settings.json` with default permissions so the user doesn't have to approve every action. Adapt the allowed commands to match the package manager and tools chosen in Phase 1.
+
+The general pattern:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git checkout *)",
+      "Bash(git branch *)",
+      "Bash(git -C *)",
+      "Bash(git submodule *)",
+      "Bash(ls *)",
+      "Bash(rm -rf *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Read(.env*)",
+      "Edit(.env*)"
+    ]
+  }
+}
+```
+
+Add package-manager-specific rules to the `allow` list based on Phase 1 answers:
+
+- **uv**: `"Bash(uv *)"`
+- **npm**: `"Bash(npm run *)"`, `"Bash(npm test *)"`, `"Bash(npm install *)"`, `"Bash(npx *)"`
+- **cargo**: `"Bash(cargo *)"`
+
+Ask the user if they want to allow `WebFetch` for any specific domains (e.g. `github.com`, `arxiv.org`, `pypi.org`, `docs.python.org`). Add those as `"WebFetch(domain:<domain>)"`.
+
+Ask the user if `Bash(git push *)` should be allowed or require confirmation (default: require confirmation via `ask`).
+
+**Commit**: add `.claude/settings.json`.
+
+### Phase 6: Create PLAN.md
+
+Create a `PLAN.md` at the project root. If the user has already described what they want to build, populate it. Otherwise, create a skeleton:
+
+```markdown
+# PLAN.md
+
+## Goal
+
+<Project goal from Phase 1, or "TBD — to be defined with user.">
+
+## Milestones
+
+<To be defined.>
+
+## Tasks
+
+| ID | Task | Status | Assigned | Notes |
+|----|------|--------|----------|-------|
+|    |      |        |          |       |
+
+## Decisions
+
+Record key decisions here as they are made. Append only — do not delete previous entries.
+
+| Date | Decision | Options Considered | Choice | Reasoning |
+|------|----------|--------------------|--------|-----------|
+| <today> | Project bootstrapped | — | — | — |
+
+## Session State
+
+_Updated at the end of each session or major phase._
+
+**Last updated**: <today>
+**Status**: Project just bootstrapped.
+**Next steps**: Define project plan with user.
+**Resume instructions**: Read this file top-to-bottom to pick up context.
+
+## Log
+
+| Date | Event |
+|------|-------|
+| <today> | Project bootstrapped. |
+```
+
+**Commit**: add PLAN.md.
+
+### Phase 7: Confirm
+
+Tell the user the bootstrap is complete. Provide a summary of what was created, what was updated (if re-running), and what was left unchanged. Ask if they want to start defining the project plan in PLAN.md now.
