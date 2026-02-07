@@ -93,6 +93,8 @@ git commit --author="<User Name> <<user@email.com>>"
 
 Do not include `Co-Authored-By: Claude` in commit messages.
 
+Never chain `git add` and `git commit` with `&&`. Run them as separate sequential tool calls. Chained commands don't match the individual permission patterns in `.claude/settings.json` and will prompt the user for approval every time.
+
 ## Project Management
 
 ### PLAN.md is the master document
